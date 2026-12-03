@@ -288,6 +288,12 @@
     ["gpa", "GPA"], ["act_sat", "ACT/SAT"], ["class_rank", "Class Rank"], ["class_size", "Class Size"],
     ["awards", "Awards/Honors"], ["activities", "Clubs/Activities"],
   ];
+  var FINANCIAL_FIELDS = [
+    ["financing_plan", "Financing Plan"], ["work_during_school", "Will Work During School"],
+    ["other_scholarships", "Other Scholarships"], ["pct_parents", "% Paid by Parents"],
+    ["parent_income", "Parent Income"], ["num_dependents", "# Dependents"],
+    ["dependent_ages", "Dependent Ages"], ["parent_occupations", "Parent Occupation(s)"],
+  ];
 
   function loadDetail(id) {
     fetch("/api/admin/application/" + encodeURIComponent(id))
@@ -341,6 +347,12 @@
 
     html += "<div class='panel'><h3>Academic</h3><dl class='detail-grid'>";
     ACADEMIC_FIELDS.forEach(function (f) {
+      html += "<dt>" + f[1] + "</dt><dd>" + (a[f[0]] ? esc(a[f[0]]) : "—") + "</dd>";
+    });
+    html += "</dl></div>";
+
+    html += "<div class='panel'><h3>Financial</h3><dl class='detail-grid'>";
+    FINANCIAL_FIELDS.forEach(function (f) {
       html += "<dt>" + f[1] + "</dt><dd>" + (a[f[0]] ? esc(a[f[0]]) : "—") + "</dd>";
     });
     html += "</dl></div>";
