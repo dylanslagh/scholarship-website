@@ -18,7 +18,8 @@ Andresen Charitable Trust**. It replaces JotForm starting the **2027 season**. T
 ## Key files
 - Public pages: `apply.html` (application form), `recommend.html` (confidential teacher
   recommendation, opened via a tokenized link), `admin.html` (password-gated board dashboard).
-  Info pages: `index.html`, `ag-scholarship.html`, `scholarship.html`. Also `404.html`, `favicon.svg`.
+  Info pages: `index.html`, `ag-scholarship.html`, `scholarship.html`, `privacy.html` (linked
+  from every footer and from the form's Financial section). Also `404.html`, `favicon.svg`.
 - Backend: `functions/api/*` — `apply.ts`, `recommendation/[token].ts`, `admin/*`
   (login, applications, application/[id] incl. PATCH for board review, file/[[key]],
   export = CSV, plus the board-operations routes below);
@@ -50,16 +51,19 @@ Andresen Charitable Trust**. It replaces JotForm starting the **2027 season**. T
   `novalidate`, but `apply.js` now runs the native constraint API itself before
   submitting, so a `required` attribute *does* gate the browser — the **server is still
   the real gate**, and both lists must stay in sync. Everything is required except
-  Date Accepted and the **parent/guardian signature** (deliberately optional; the
-  applicant's signature is required, and `parent_sig_key` is null when it's skipped).
-- **There is no Family Financial Information section** — it was removed for 2027.
-  The board doesn't weigh financial need (in practice every eligible applicant is
-  awarded), so the questions, the D1 columns in `schema.sql`, the admin detail group
-  and the CSV columns all went with it, along with the "Financial need of the student"
-  and "Family Financial Information" lines on the two scholarship pages. The live
-  database **still has the columns** — `migrations/0003_drop_financial_fields.sql`
-  drops them but is deliberately unapplied, because dropping a column can't be undone
-  and nothing breaks while they sit empty. Don't re-add these questions without asking.
+  Date Accepted, the whole Financial Information section, and the **parent/guardian
+  signature** (deliberately optional; the applicant's signature is required, and
+  `parent_sig_key` is null when it's skipped).
+- **The Family Financial Information section is back (2026-12-03).** It was removed on
+  2026-08-01 on the belief that the board doesn't weigh need; Pam then decided to ask for
+  it again — it's part of the scholarship's history, and the board has in the past passed
+  over applicants who plainly didn't need the money. So "Financial need of the student" is
+  a selection criterion again on both scholarship pages, and the questions are back in the
+  form, `schema.sql`, the admin detail view (Financial panel) and the CSV export. The live
+  D1 never lost the columns (the drop migration was never applied, and is now deleted), so
+  no migration was needed. Because this is the most sensitive data on the form,
+  `privacy.html` explains who sees it; keep that page true if what's collected or who it's
+  shared with changes.
 - **Form errors are field-keyed, not one paragraph.** Each control has an `id`, a
   `label[for]`, and its own `.field-error` paragraph wired through `aria-describedby`.
   `apply.js` validates client-side, paints every problem inline, summarises them with
