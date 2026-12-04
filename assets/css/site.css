@@ -766,3 +766,10 @@ summary:focus-visible {
   .detail-cols { grid-template-columns: 1fr; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Privacy page: deliberately plain, like most sites' policy pages. */
+.plain-page { padding-top: 2rem; padding-bottom: 2rem; font-size: 0.98rem; }
+.plain-page h1 { font-family: var(--sans); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.2em; }
+.plain-page h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 700; margin: 1.6em 0 0.4em; border: 0; padding: 0; }
+.plain-page .updated { color: var(--ink-faint); font-size: 0.88rem; margin-bottom: 1.6em; }
+.plain-page ul { padding-left: 1.3em; }
