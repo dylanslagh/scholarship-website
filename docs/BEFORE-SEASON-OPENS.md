@@ -3,11 +3,14 @@
 The deadline is Saturday, March 13, 2027. Applications are closed until these are settled.
 Delete items as they're done.
 
-- [ ] **Email sign-off: ask Pam.** Every email to students and teachers is signed "The
+Pam has reviewed the memo. Her only change was bringing back the financial questions, which is
+done. The two wording items below are Dylan's call, and he said on 2026-12-22 they can wait.
+
+- [ ] **Email sign-off (Dylan decides).** Every email to students and teachers is signed "The
   Andresen Family" (`functions/lib/email.ts`). Andresen is her maiden name and no one on the
   board carries it now, so it may read strangely, or be fine. The public pages' "the Andresen
   Family of rural Chadwick" is history and isn't part of the question.
-- [ ] **"Please cash or deposit it within the next two weeks": ask Dylan's parents.** Confirm
+- [ ] **"Please cash or deposit it within the next two weeks" (Dylan decides).** Settle
   the wording and time frame. It's in `emailCheckReminder` (`email.ts`) and the guide in
   `admin.html`, and should match the paperwork handed out with checks.
 - [ ] **Delete the test applications** `test-preview-0001` and `test-preview-0002` (names start
