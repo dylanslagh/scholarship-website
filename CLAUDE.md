@@ -223,6 +223,11 @@ Andresen Charitable Trust**. It replaces JotForm starting the **2027 season**. T
 ## Deploy
 - Pushing to `main` publishes this site. Large visual redesigns get a pull request so Dylan
   can review them. For anything else, ask him whether it can go straight to `main`.
+- Cloudflare runs `npm run build` (`scripts/build.mjs`) and publishes only `dist/`. The build
+  stops, leaving the current site up, if the backend has type errors, the form and server
+  require different fields, the open/closed switches or deadlines disagree, or a page points at
+  a file that isn't published. A new kind of public file at the repo root has to be allowed in
+  that script. The build command is set in the Cloudflare dashboard, for every branch.
 - `git push` → Cloudflare Pages auto-builds. The production branch serves
   andresen-scholarships.org; other branches build preview URLs (`*.pages.dev`).
 - Apply the DB schema to the live database once: `npm.cmd run db:init:remote`.
