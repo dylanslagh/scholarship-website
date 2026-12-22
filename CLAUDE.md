@@ -221,6 +221,8 @@ Andresen Charitable Trust**. It replaces JotForm starting the **2027 season**. T
 - Deploy/D1/R2 commands need Wrangler auth: `npx.cmd wrangler login` (browser approval).
 
 ## Deploy
+- Pushing to `main` publishes this site. Large visual redesigns get a pull request so Dylan
+  can review them. For anything else, ask him whether it can go straight to `main`.
 - `git push` → Cloudflare Pages auto-builds. The production branch serves
   andresen-scholarships.org; other branches build preview URLs (`*.pages.dev`).
 - Apply the DB schema to the live database once: `npm.cmd run db:init:remote`.
