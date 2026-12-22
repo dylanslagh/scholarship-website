@@ -39,7 +39,7 @@ npm run dev        # http://localhost:8788
 - `assets/css/site.css` — the whole design system. `assets/js/` — front-end scripts.
 - `functions/` — Cloudflare Pages Functions (API) and shared library code.
 - `schema.sql`, `migrations/` — D1 database schema.
-- `CLAUDE.md` — context and architecture notes for contributors.
+- `CLAUDE.md` — rules and traps for contributors. `docs/` — design reasons and the season checklist.
 
 ## Branches
 
@@ -63,7 +63,7 @@ and `preview` out of routine branch cleanup.
 
 **Preview shares production's database and uploaded-file storage.** A preview URL does
 not isolate application records or uploads. Use clearly named test records and follow
-the cleanup notes in [CLAUDE.md](CLAUDE.md#before-the-2027-season-opens).
+the cleanup notes in [docs/BEFORE-SEASON-OPENS.md](docs/BEFORE-SEASON-OPENS.md).
 
 ## License
 
